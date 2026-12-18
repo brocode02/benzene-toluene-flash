@@ -1,9 +1,10 @@
 import numpy as np
 import pytest
+
 from rachford_rice import (
-    solve_vapor_fraction,
     calculate_phase_compositions,
     rachford_rice,
+    solve_vapor_fraction,
 )
 
 
