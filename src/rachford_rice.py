@@ -1,5 +1,3 @@
-from math import isfinite
-
 import numpy as np
 import scipy.optimize as opt
 
@@ -27,7 +25,7 @@ def solve_vapor_fraction(z, K):
     - Vapour only
     - Two-phase equilibrium
 
-    Use scipy.optimize.brentq for two-phase cases.
+    Uses scipy.optimize.brentq .
     """
 
     f0 = rachford_rice(0.0, z, K)
@@ -53,10 +51,6 @@ def calculate_phase_compositions(beta, z, k):
     """
     Calculate liquid and vapour mole fractions.
 
-    Returns:
-    x: Liquid compositions
-    y: Vapour compositions
-
     """
     if beta == 0:
         return z, None
@@ -69,27 +63,3 @@ def calculate_phase_compositions(beta, z, k):
 
     assert np.isclose(np.sum(y), 1.0), "Vapour mole fractions do not sum to 1."
     return x, y
-
-
-if __name__ == "__main__":
-    z = np.asarray([0.4, 0.6], dtype=float)
-    k = np.asarray([1.8, 0.6], dtype=float)
-
-    if z.ndim != 1 or k.ndim != 1 or z.shape != k.shape:
-        raise ValueError("z and K must be one dimensional arrays of equal length")
-
-    if not np.all(np.isfinite(z)) or not np.all(np.isfinite(k)):
-        raise ValueError("Must contain finite values")
-
-    if np.any(z < 0) or not np.isclose(np.sum(z), 1):
-        raise ValueError("feed mole fraction must be nonnegative and sum equal to 1")
-
-    if np.any(k <= 0):
-        raise ValueError("K must be nonegative")
-
-    beta = solve_vapor_fraction(z, k)
-    liquid_compositions, vapour_compositions = calculate_phase_compositions(beta, z, k)
-
-    print(f"Vapour fraction (beta): {beta}")
-    print(f"Liquid compositions (x): {liquid_compositions}")
-    print(f"Vapour compositions (y): {vapour_compositions}")
