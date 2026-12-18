@@ -1,31 +1,27 @@
-import numpy as np
-import scipy.optimize as opt
+def antoine_pressure(T, A, B, C, T_range):
+    """Saturation pressure in bar, T in K, log10 form."""
+    T_min, T_max = T_range
+    if not (T_min <= T <= T_max):
+        raise ValueError(f"T = {T} K outside valid range {T_min}-{T_max} K")
+    return 10 ** (A - B / (T + C))
 
 
-def antonine_pressure(T, A, B, C):
-    """
-    Calculate saturation pressure
-    """
-    Psat = 10 ** (A - B / (T + C))
-    return Psat
+def calculate_k_value(Psat, P):
+    if P <= 0:
+        raise ValueError("System pressure must be positive")
+    return Psat / P
 
 
-def calculate_k_values(Psat, P):
-    """
-    Calculate equiblrium ratios
-    """
-    K = Psat / P
-    return K
-
-
-P = 0.6
 T = 350
-A = np.array([4.72583, 4.07827], dtype=float)
-B = np.array([1660.652, 1343.943], dtype=float)
-C = np.array([-1.461, -53.773])
+P = 0.6
 
-Psat = antonine_pressure(T, A, B, C)
-K = calculate_k_values(Psat, P)
+# (A, B, C, (Tmin, Tmax))
+components = {
+    "benzene": (4.72583, 1660.652, -1.461, (333.4, 373.5)),
+    "toluene": (4.07827, 1343.943, -53.773, (308.52, 384.66)),
+}
 
-print(f" Saturation pressure {Psat}")
-print(f"Equilrium constants {K}")
+for name, (A, B, C, T_range) in components.items():
+    Psat = antoine_pressure(T, A, B, C, T_range)
+    K = calculate_k_value(Psat, P)
+    print(f"{name:8s}  Psat = {Psat:.4f} bar   K = {K:.4f}")
