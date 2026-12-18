@@ -1,0 +1,39 @@
+import numpy as np
+import pytest
+
+from flash import flash_calculation
+
+
+def test_two_phase_equilibrium():
+    T = 350
+    P = 0.5
+    z = [0.4, 0.6]
+
+    result = flash_calculation(T, P, z)
+
+    assert result["phase"] == "Two-phase equilibrium"
+
+    assert result["Vapour fraction"] == pytest.approx(0.5909307964415221, abs=1e-6)
+    assert result["saturation pressures"]["benzene"] == pytest.approx(
+        0.9145788657159466, abs=1e-6
+    )
+
+
+def test_liquid_only_flash():
+    T = 350
+    P = 0.7
+    z = [0.4, 0.6]
+
+    result = flash_calculation(T, P, z)
+
+    assert result["phase"] == "Liquid only"
+
+
+def test_vapour_only_flash():
+    T = 350
+    P = 0.2
+    z = [0.4, 0.6]
+
+    result = flash_calculation(T, P, z)
+
+    assert result["phase"] == "Vapour only"
