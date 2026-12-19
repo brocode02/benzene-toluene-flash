@@ -44,7 +44,7 @@ def flash_calculation(T, P, z):
 
 
 if __name__ == "__main__":
-    result = flash_calculation(T=350, P=0.5, z=[0.4, 0.6])
+    result = flash_calculation(T=350, P=0.2, z=[0.4, 0.6])
 
     for key, value in result.items():
         print(f"{key}: {value}")

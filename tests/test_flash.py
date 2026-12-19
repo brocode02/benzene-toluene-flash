@@ -68,9 +68,15 @@ def test_material_balance():
             result["K-values"]["toluene"],
         ]
     )
+    y = np.array(
+        [
+            result["vapour composition"]["benzene"],
+            result["vapour composition"]["toluene"],
+        ]
+    )
     assert result["phase"] == "Two-phase equilibrium"
 
-    assert (1 - beta) * x + beta * k * x == pytest.approx(z)
+    assert (1 - beta) * x + beta * y == pytest.approx(z)
 
 
 def test_equilibrium_relationship():
