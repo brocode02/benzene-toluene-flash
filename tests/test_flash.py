@@ -1,5 +1,3 @@
-from base64 import b16encode
-
 import numpy as np
 import pytest
 
@@ -73,3 +71,34 @@ def test_material_balance():
     assert result["phase"] == "Two-phase equilibrium"
 
     assert (1 - beta) * x + beta * k * x == pytest.approx(z)
+
+
+def test_equilibrium_relationship():
+
+    T = 350
+    P = 0.5
+    z = np.array([0.4, 0.6])
+
+    result = flash_calculation(T, P, z)
+    x = np.array(
+        [
+            result["liquid composition"]["benzene"],
+            result["liquid composition"]["toluene"],
+        ]
+    )
+
+    K = np.array(
+        [
+            result["K-values"]["benzene"],
+            result["K-values"]["toluene"],
+        ]
+    )
+
+    y = np.array(
+        [
+            result["vapour composition"]["benzene"],
+            result["vapour composition"]["toluene"],
+        ]
+    )
+
+    assert y / x == pytest.approx(K)
