@@ -1,3 +1,5 @@
+from base64 import b16encode
+
 import numpy as np
 import pytest
 
@@ -27,10 +29,10 @@ def test_liquid_only_flash():
     result = flash_calculation(T, P, z)
 
     assert result["phase"] == "Liquid only"
+    assert result["Vapour fraction"] == 0.0
 
-    assert result["saturation pressures"]["benzene"] == pytest.approx(
-        0.9145788657159466, abs=1e-6
-    )
+    assert result["liquid composition"] is not None
+    assert result["vapour composition"] is None
 
 
 def test_vapour_only_flash():
@@ -42,6 +44,32 @@ def test_vapour_only_flash():
 
     assert result["phase"] == "Vapour only"
 
-    assert result["saturation pressures"]["benzene"] == pytest.approx(
-        0.9145788657159466, abs=1e-6
+    assert result["Vapour fraction"] == 1.0
+
+    assert result["liquid composition"] is None
+    assert result["vapour composition"] is not None
+
+
+def test_material_balance():
+    T = 350
+    P = 0.5
+    z = np.array([0.4, 0.6])
+
+    result = flash_calculation(T, P, z)
+    beta = result["Vapour fraction"]
+    x = np.array(
+        [
+            result["liquid composition"]["benzene"],
+            result["liquid composition"]["toluene"],
+        ]
     )
+
+    k = np.array(
+        [
+            result["K-values"]["benzene"],
+            result["K-values"]["toluene"],
+        ]
+    )
+    assert result["phase"] == "Two-phase equilibrium"
+
+    assert (1 - beta) * x + beta * k * x == pytest.approx(z)
