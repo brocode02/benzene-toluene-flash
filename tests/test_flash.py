@@ -28,6 +28,10 @@ def test_liquid_only_flash():
 
     assert result["phase"] == "Liquid only"
 
+    assert result["saturation pressures"]["benzene"] == pytest.approx(
+        0.9145788657159466, abs=1e-6
+    )
+
 
 def test_vapour_only_flash():
     T = 350
@@ -37,3 +41,7 @@ def test_vapour_only_flash():
     result = flash_calculation(T, P, z)
 
     assert result["phase"] == "Vapour only"
+
+    assert result["saturation pressures"]["benzene"] == pytest.approx(
+        0.9145788657159466, abs=1e-6
+    )
