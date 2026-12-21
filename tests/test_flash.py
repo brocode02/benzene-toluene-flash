@@ -62,12 +62,6 @@ def test_material_balance():
         ]
     )
 
-    k = np.array(
-        [
-            result["K-values"]["benzene"],
-            result["K-values"]["toluene"],
-        ]
-    )
     y = np.array(
         [
             result["vapour composition"]["benzene"],

@@ -1,6 +1,3 @@
-from profiling.tracing import label
-
-from matplotlib.lines import lineMarkers, lineStyles
 import numpy as np
 import matplotlib.pyplot as plt
 from flash import flash_calculation

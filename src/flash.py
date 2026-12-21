@@ -10,9 +10,14 @@ from rachford_rice import (
 def flash_calculation(T, P, z):
     z = np.array(z, dtype=float)
     names = list(components.keys())
-    if len(z) != len(names):
+
+    if z.ndim != 1:
+        raise ValueError("Feed composition must be 1D")
+    if z.size != len(names):
         raise ValueError("Feed composition must match the number of components")
-    if not np.isclose(np.sum(z), 1.0) or np.any(z < 0):
+    if not np.all(np.isfinite(z)):
+        raise ValueError("Feed composition must be finite")
+    if np.any(z < 0) or not np.isclose(np.sum(z), 1.0):
         raise ValueError("Feed composition must sum to 1 and be non-negative")
 
     if not np.isfinite(P) or P <= 0:
