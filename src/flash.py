@@ -40,11 +40,11 @@ def flash_calculation(T, P, z):
 
     return {
         "phase": phase,
-        "Vapour fraction": beta,
-        "saturation pressures": dict(zip(names, Psat)),
-        "K-values": dict(zip(names, K)),
-        "liquid composition": (None if x is None else dict(zip(names, x))),
-        "vapour composition": (None if y is None else dict(zip(names, y))),
+        "Vapour fraction": float(beta),
+        "saturation pressures": dict(zip(names, Psat.tolist())),
+        "K-values": dict(zip(names, K.tolist())),
+        "liquid composition": None if x is None else dict(zip(names, x.tolist())),
+        "vapour composition": None if y is None else dict(zip(names, y.tolist())),
     }
 
 

@@ -1,6 +1,15 @@
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 from flash import flash_calculation
+
+RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
+RESULTS_DIR.mkdir(exist_ok=True)
+
+
+def save_plot(filename):
+    plt.savefig(RESULTS_DIR / filename, dpi=300, bbox_inches="tight")
 
 # ---------- Sweep 1: change feed composition ----------
 T = 350
@@ -60,24 +69,32 @@ plt.plot(zB_list, zB_list,color="gray",linestyle=":",label="Feed, zB")
 plt.xlabel("Feed benzene mole fraction, zB")
 plt.ylabel("Benzene mole fraction")
 plt.legend()
+plt.title("Phase compositions vs feed (T = 350 K, P = 0.5 bar)")
 plt.grid(True)
+save_plot("compositions_vs_feed.png")
 
 plt.figure()
 plt.plot(zB_list, beta_list)
 plt.xlabel("Feed benzene mole fraction, zB")
 plt.ylabel("Vapour fraction, beta")
+plt.title("Vapour fraction vs feed composition (T = 350 K, P = 0.5 bar)")
 plt.grid(True)
+save_plot("beta_vs_feed.png")
 
 plt.figure()
 plt.plot(T_list, beta_vs_T)
 plt.xlabel("Temperature (K)")
 plt.ylabel("Vapour fraction, beta")
+plt.title("Vapour fraction vs temperature (P = 0.5 bar, zB = 0.4)")
 plt.grid(True)
+save_plot("beta_vs_temperature.png")
 
 plt.figure()
 plt.plot(P_list, beta_vs_P)
 plt.xlabel("Pressure (bar)")
 plt.ylabel("Vapour fraction, beta")
+plt.title("Vapour fraction vs pressure (T = 350 K, zB = 0.4)")
 plt.grid(True)
+save_plot("beta_vs_pressure.png")
 
 plt.show()

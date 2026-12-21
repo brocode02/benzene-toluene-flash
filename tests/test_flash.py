@@ -102,3 +102,16 @@ def test_equilibrium_relationship():
     )
 
     assert y / x == pytest.approx(K)
+@pytest.mark.parametrize(
+    "z",
+    [
+        [0.5, 0.6],     # sums to 1.1
+        [-0.1, 1.1],    # negative fraction
+        [np.nan, 1.0],  # not finite
+        [1.0],          # wrong number of components
+        [[0.4, 0.6]],   # 2D
+    ],
+)
+def test_invalid_feed(z):
+    with pytest.raises(ValueError):
+        flash_calculation(350, 0.5, z)
