@@ -1,54 +1,86 @@
-from flash import flash_calculation
-from matplotlib import pyplot as plt
+from profiling.tracing import label
+
+from matplotlib.lines import lineMarkers, lineStyles
 import numpy as np
+import matplotlib.pyplot as plt
+from flash import flash_calculation
 
-# P = 0.5
-# z = np.array([0.4, 0.6])
-# vapour_fraction = []
-#
-# Temperature = np.linspace(335, 370, 300)
-#
-# for T in Temperature:
-#     result = flash_calculation(T, P, z)
-#     beta = result["Vapour fraction"]
-#     vapour_fraction.append(beta)
-#
-# plt.plot(Temperature, vapour_fraction)
-# plt.xlabel("Temperature (K)")
-# plt.ylabel("Vapour fraction (β)")
-# plt.title("Effect of Temperature on Vapour Fraction")
-# plt.grid()
-# plt.show()
-# T = 350
-# z = np.array([0.4, 0.6])
-# vapour_fraction = []
-#
-# Pressure = np.linspace(0.2, 1, 300)
-#
-# for P in Pressure:
-#     result = flash_calculation(T, P, z)
-#     beta = result["Vapour fraction"]
-#     vapour_fraction.append(beta)
-#
-# plt.plot(Pressure, vapour_fraction)
-# plt.xlabel("Temperature (K)")
-# plt.ylabel("Vapour fraction (β)")
-# plt.title("Effect of Temperature on Vapour Fraction")
-# plt.grid()
-# plt.show()
+# ---------- Sweep 1: change feed composition ----------
 T = 350
-z = np.array([0.4, 0.6])
-vapour_fraction = []
+P = 0.5
 
-Pressure = 0.5
-for P in Pressure:
+zB_list = np.linspace(0, 1, 200)
+xB_list = []
+yB_list = []
+beta_list = []
+
+for zB in zB_list:
+    z = [zB, 1 - zB]
     result = flash_calculation(T, P, z)
-    beta = result["Vapour fraction"]
-    vapour_fraction.append(beta)
 
-plt.plot(Pressure, vapour_fraction)
+    beta_list.append(result["Vapour fraction"])
+
+    x = result["liquid composition"]
+    y = result["vapour composition"]
+
+    if x is None:
+        xB_list.append(np.nan)
+    else:
+        xB_list.append(x["benzene"])
+
+    if y is None:
+        yB_list.append(np.nan)
+    else:
+        yB_list.append(y["benzene"])
+
+# ---------- Sweep 2: change temperature ----------
+P = 0.5
+z = [0.4, 0.6]
+
+T_list = np.linspace(335, 370, 300)
+beta_vs_T = []
+
+for T in T_list:
+    result = flash_calculation(T, P, z)
+    beta_vs_T.append(result["Vapour fraction"])
+
+# ---------- Sweep 3: change pressure ----------
+T = 350
+z = [0.4, 0.6]
+
+P_list = np.linspace(0.2, 1, 300)
+beta_vs_P = []
+
+for P in P_list:
+    result = flash_calculation(T, P, z)
+    beta_vs_P.append(result["Vapour fraction"])
+
+# ---------- Plots ----------
+plt.figure()
+plt.plot(zB_list, xB_list,color="tab:blue",linewidth=2, label="Liquid, xB")
+plt.plot(zB_list, yB_list,color="tab:green",linewidth=2, label="Vapour, yB")
+plt.plot(zB_list, zB_list,color="gray",linestyle=":",label="Feed, zB")
+plt.xlabel("Feed benzene mole fraction, zB")
+plt.ylabel("Benzene mole fraction")
+plt.legend()
+plt.grid(True)
+
+plt.figure()
+plt.plot(zB_list, beta_list)
+plt.xlabel("Feed benzene mole fraction, zB")
+plt.ylabel("Vapour fraction, beta")
+plt.grid(True)
+
+plt.figure()
+plt.plot(T_list, beta_vs_T)
 plt.xlabel("Temperature (K)")
-plt.ylabel("Vapour fraction (β)")
-plt.title("Effect of Temperature on Vapour Fraction")
-plt.grid()
+plt.ylabel("Vapour fraction, beta")
+plt.grid(True)
+
+plt.figure()
+plt.plot(P_list, beta_vs_P)
+plt.xlabel("Pressure (bar)")
+plt.ylabel("Vapour fraction, beta")
+plt.grid(True)
+
 plt.show()
