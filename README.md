@@ -40,3 +40,36 @@ K_i = \frac{y_i}{x_i} = \frac{P_i^{sat}(T)}{P}
 $$
 
 where $x_i$ is the mole fraction of component $i$ in the liquid phase, $y_i$ is its mole fraction in the vapour phase, $P$ is the system pressure in bar and $P_i^{sat}$ is its saturation pressure in bar.
+### Rachford–Rice Equation
+
+Component mole balance, per mole of feed:
+
+$$
+z_i = \beta y_i + (1 - \beta) x_i
+$$
+
+Substituting $y_i = K_i x_i$:
+
+$$
+x_i = \frac{z_i}{1 + \beta (K_i - 1)}
+$$
+
+$$
+y_i = K_i x_i
+$$
+
+Applying $\sum y_i - \sum x_i = 0$ gives:
+
+$$
+f(\beta) = \sum_{i=1}^{2} \frac{z_i (K_i - 1)}{1 + \beta (K_i - 1)} = 0
+$$
+
+Single-phase checks:
+
+$$
+f(0) \le 0 \quad \Rightarrow \quad \text{all liquid} \ (\beta = 0)
+$$
+
+$$
+f(1) \ge 0 \quad \Rightarrow \quad \text{all vapour} \ (\beta = 1)
+$$
