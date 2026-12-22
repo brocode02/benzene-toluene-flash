@@ -11,6 +11,7 @@ RESULTS_DIR.mkdir(exist_ok=True)
 def save_plot(filename):
     plt.savefig(RESULTS_DIR / filename, dpi=300, bbox_inches="tight")
 
+
 # ---------- Sweep 1: change feed composition ----------
 T = 350
 P = 0.5
@@ -63,9 +64,9 @@ for P in P_list:
 
 # ---------- Plots ----------
 plt.figure()
-plt.plot(zB_list, xB_list,color="tab:blue",linewidth=2, label="Liquid, xB")
-plt.plot(zB_list, yB_list,color="tab:green",linewidth=2, label="Vapour, yB")
-plt.plot(zB_list, zB_list,color="gray",linestyle=":",label="Feed, zB")
+plt.plot(zB_list, xB_list, color="tab:blue", linewidth=2, label="Liquid, xB")
+plt.plot(zB_list, yB_list, color="tab:green", linewidth=2, label="Vapour, yB")
+plt.plot(zB_list, zB_list, color="gray", linestyle=":", label="Feed, zB")
 plt.xlabel("Feed benzene mole fraction, zB")
 plt.ylabel("Benzene mole fraction")
 plt.legend()
