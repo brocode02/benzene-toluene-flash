@@ -42,6 +42,8 @@ $$
 where $x_i$ is the mole fraction of component $i$ in the liquid phase, $y_i$ is its mole fraction in the vapour phase, $P$ is the system pressure in bar and $P_i^{sat}$ is its saturation pressure in bar.
 ### Rachford–Rice Equation
 
+Here, β is the vapour fraction i.e (V/F) and z_i is the feed mole fraction
+
 Component mole balance, per mole of feed:
 
 $$
@@ -72,4 +74,27 @@ $$
 
 $$
 f(1) \ge 0 \quad \Rightarrow \quad \text{all vapour} \ (\beta = 1)
+$$
+
+## Numerical Method
+
+The Numerical method used here is **Brent root finding method**
+- After the phase check, the root is known to lie between 0 and 1 , which brent can use as its boundary
+- Unlike Newton-Raphson it needs no derivative
+- It combines the speed of secant method with the realiability of bisection
+
+$$
+f(\beta) = \sum_{i=1}^{2} \frac{z_i (K_i - 1)}{1 + \beta (K_i - 1)} = 0, \qquad 0 < \beta < 1
+$$
+
+Bracketing condition for a two-phase mixture:
+
+$$
+f(0) > 0, \qquad f(1) < 0
+$$
+
+Analytical solution for a binary mixture, useful as a check:
+
+$$
+\beta = -\frac{z_1 (K_1 - 1) + z_2 (K_2 - 1)}{(K_1 - 1)(K_2 - 1)}
 $$
