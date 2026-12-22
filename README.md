@@ -108,7 +108,7 @@ $$
 5. No chemical reaction occurs.
 6. The Antoine constants are used only within their common valid range, 333.4–373.5 K.
 
-## Installation## Installation and Usage
+## Installation and Usage
 
 Requires Python <version> or newer.
 
