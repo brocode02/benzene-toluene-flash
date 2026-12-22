@@ -174,3 +174,82 @@ At constant temperature (350 K) and pressure (0.5 bar), the equilibrium K-values
 As the benzene feed mole fraction ($z_B$) increases, the equilibrium liquid and vapour compositions remain unchanged at $x_B \approx 0.268$ and $y_B \approx 0.491$. The vapour is therefore richer in benzene, the more volatile component, than the liquid.
 
 Outside the two-phase region, only one phase exists, so its composition equals the feed composition and follows the diagonal line.
+## Validation Against DWSIM
+
+To check whether my Python flash calculator was giving reliable results, I compared it with DWSIM using the **Ideal (Raoult's Law)** property package.
+
+Both simulations were run at the same operating conditions:
+
+| Parameter | Value |
+|---|---:|
+| Temperature | 350 K |
+| Pressure | 0.5 bar |
+| Feed flow rate | 100 kmol/h |
+| Benzene mole fraction | 0.4 |
+| Toluene mole fraction | 0.6 |
+
+### Comparison of Results
+
+The results obtained from both simulations are shown below:
+
+| Parameter | Python Model | DWSIM |
+|---|---:|---:|
+| Vapour fraction (\(\beta\)) | 0.590931 | 0.548320 |
+| Liquid benzene fraction (\(x_B\)) | 0.268461 | 0.275179 |
+| Liquid toluene fraction (\(x_T\)) | 0.731539 | 0.724821 |
+| Vapour benzene fraction (\(y_B\)) | 0.491057 | 0.502822 |
+| Vapour toluene fraction (\(y_T\)) | 0.508943 | 0.497178 |
+
+There was a noticeable difference in the calculated vapour fractions. Instead of assuming that something was wrong with the Python calculation, I looked into how both programs calculate the saturation pressure of each component.
+
+### Difference in Vapour-Pressure Correlations
+
+My Python implementation uses the three-constant Antoine equation:
+
+$$
+\log_{10}P_i^{sat}=A_i-\frac{B_i}{T+C_i}
+$$
+
+DWSIM uses a different five-parameter correlation:
+
+$$
+P_i^{sat}=\exp\left(A+\frac{B}{T}+C\ln(T)+DT^E\right)
+$$
+
+I checked the coefficients listed in DWSIM's pure compound properties and calculated the saturation pressures at 350 K.
+
+| Component | Python (bar) | DWSIM (bar) |
+|---|---:|---:|
+| Benzene | 0.914579 | 0.913629 |
+| Toluene | 0.347857 | 0.342958 |
+
+The difference is relatively small for benzene but more noticeable for toluene. Since saturation pressure is used to calculate the K-values, even this difference affects the final flash calculation.
+
+### Checking the Flash Calculation Again
+
+To find out whether the difference was actually coming from the thermodynamic data, I used the vapour-pressure coefficients displayed in DWSIM in my Python calculation and ran the Rachford-Rice solver again.
+
+The updated results were:
+
+| Parameter | Python with DWSIM coefficients | DWSIM |
+|---|---:|---:|
+| Vapour fraction | 0.548259 | 0.548320 |
+| Liquid benzene fraction | 0.275188 | 0.275179 |
+| Vapour benzene fraction | 0.502839 | 0.502822 |
+
+The results are now very close, with only minor differences remaining.
+
+### Conclusion
+
+This comparison helped identify why the initial Python and DWSIM results were different. The main reason was that both programs were using different vapour-pressure correlations.
+
+After using the same coefficients, the Python calculation produced results that were almost identical to DWSIM. This gives confidence that the Rachford-Rice solver and the overall flash calculation are working correctly under the assumptions used in the model.
+
+## Limitations
+
+- The calculator currently supports only benzene–toluene mixtures.
+- It assumes ideal liquid and vapour behaviour using Raoult's Law.
+- Antoine equations are only valid within their specified temperature ranges.
+- The model assumes equilibrium is reached and does not consider the time required for phase separation.
+- It performs isothermal flash calculations and does not include an energy balance.
+- Validation against DWSIM was performed for a limited set of operating conditions.
