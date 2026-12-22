@@ -1,27 +1,36 @@
-# Benzene-toluene-flash
+# Benzene–Toluene Flash
+
 ## Project Overview
 
-This project implements a **Python-based flash calculation** for a binary benzene-toluene-mixture
-it is built to study **Vapour fraction** sensitivity against **Temperature and Pressure** and **composition of mixture** against **feed**
-## Problem statement
-- For a specified **Temperature(T)**,**Pressure(P)** and **initial  benzene feed(z_B)** determine **vapour fraction** and **phase composition** of a benzene toluene mixture.
-- Study the effect of **z_B**,**P** and **T** on **vapour fraction** keeping T within given range for chosen antoine constants
-- If the condition gives only a single phase, the calculator specify the sinle phase is either complete liquid or complete vapour
+This project implements a **Python-based flash calculation** for a binary benzene–toluene mixture. It is built to study the sensitivity of **vapour fraction** to **temperature, pressure and feed composition**, and of **phase compositions** to **feed composition**.
+
+## Problem Statement
+
+- For a specified **temperature (T)**, **pressure (P)** and **feed benzene mole fraction (z_B)**, determine the **vapour fraction** and **phase compositions** of a benzene–toluene mixture.
+- Study the effect of **z_B**, **P** and **T** on **vapour fraction**, keeping T within the valid range of the chosen Antoine constants.
+- If the conditions give only a single phase, the calculator reports whether it is all liquid or all vapour.
+
 ## Thermodynamic Theory
 
-### Antoine
-It is used to get **saturation pressure of compounds
+### Antoine Equation
+
+It is used to get the **saturation pressure** of each component:
+
 $$
-\log_{10} P^{sat} = A - \frac{B}{T + C}
+\log_{10} P_i^{sat} = A_i - \frac{B_i}{T + C_i}
 $$
-Where P_sat is in bar and T in Kelvin(K)
+
+where $P_i^{sat}$ is in bar and $T$ is in kelvin (K).
+
 | Component | A | B | C | Valid T range (K) |
 |---|---|---|---|---|
 | Benzene | 4.72583 | 1660.652 | −1.461 | 333.4 – 373.5 |
 | Toluene | 4.07827 | 1343.943 | −53.773 | 308.52 – 384.66 |
 
-### Raoults law
-As mixture is considered to be ideal. Raoults law can be used here to get **K** the equiblrium constant as
+### Raoult's Law
+
+As the mixture is assumed to be ideal, Raoult's law can be used to get the **K-value** (vapour–liquid equilibrium ratio) of each component:
+
 $$
 y_i P = x_i P_i^{sat}(T)
 $$
@@ -29,5 +38,5 @@ $$
 $$
 K_i = \frac{y_i}{x_i} = \frac{P_i^{sat}(T)}{P}
 $$
-here,
-x_i is the composition of compound in liquid phase where as as y_i is the compositon of compound in vapour phase
+
+where $x_i$ is the mole fraction of component $i$ in the liquid phase, $y_i$ is its mole fraction in the vapour phase, $P$ is the system pressure in bar and $P_i^{sat}$ is its saturation pressure in bar.
