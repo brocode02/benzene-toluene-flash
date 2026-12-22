@@ -4,6 +4,7 @@
 
 This project implements a **Python-based flash calculation** for a binary benzene–toluene mixture. It is built to study the sensitivity of **vapour fraction** to **temperature, pressure and feed composition**, and of **phase compositions** to **feed composition**.
 
+
 ## Problem Statement
 
 - For a specified **temperature (T)**, **pressure (P)** and **feed benzene mole fraction (z_B)**, determine the **vapour fraction** and **phase compositions** of a benzene–toluene mixture.
@@ -40,9 +41,10 @@ K_i = \frac{y_i}{x_i} = \frac{P_i^{sat}(T)}{P}
 $$
 
 where $x_i$ is the mole fraction of component $i$ in the liquid phase, $y_i$ is its mole fraction in the vapour phase, $P$ is the system pressure in bar and $P_i^{sat}$ is its saturation pressure in bar.
+
 ### Rachford–Rice Equation
 
-Here, β is the vapour fraction i.e (V/F) and z_i is the feed mole fraction
+Here, $\beta$ is the vapour fraction i.e. V/F, and $z_i$ is the feed mole fraction.
 
 Component mole balance, per mole of feed:
 
@@ -78,10 +80,10 @@ $$
 
 ## Numerical Method
 
-The Numerical method used here is **Brent root finding method**
-- After the phase check, the root is known to lie between 0 and 1 , which brent can use as its boundary
+The numerical method used here is **Brent's root-finding method**.
+- After the phase check, the root is known to lie between 0 and 1 , which Brent can use as its boundary
 - Unlike Newton-Raphson it needs no derivative
-- It combines the speed of secant method with the realiability of bisection
+- It combines the speed of secant method with the reliability of bisection
 
 $$
 f(\beta) = \sum_{i=1}^{2} \frac{z_i (K_i - 1)}{1 + \beta (K_i - 1)} = 0, \qquad 0 < \beta < 1
@@ -110,7 +112,7 @@ $$
 
 ## Installation and Usage
 
-Requires Python <version> or newer.
+Tested with Python 3.15.
 
 ```bash
 git clone https://github.com/brocode02/benzene-toluene-flash
@@ -123,20 +125,15 @@ pip install -r requirements.txt
 Run the calculator:
 
 ```bash
-python flash.py
+python src/flash.py
 ```
 
-Run the tests:
-
-```bash
-pytest
-```
 ## Results
 
 ### Vapour Fraction vs Temperature
 ![Vapour fraction vs temperature](results/beta_vs_temperature.png)
 
-At a constant pressure of 1.5 bar and feed benzene mole fraction of 0.4, the mixture remains entirely liquid below **345.82 K**, which is its bubble-point temperature. Above **352.28 K**, the mixture becomes entirely vapour, reaching its dew-point temperature.
+At a constant pressure of 0.5 bar and feed benzene mole fraction of 0.4, the mixture remains entirely liquid below **345.82 K**, which is its bubble-point temperature. Above **352.28 K**, the mixture becomes entirely vapour, reaching its dew-point temperature.
 
 Between these two temperatures, liquid and vapour phases coexist, and the vapour fraction β increases with temperature. This occurs because increasing temperature raises the saturation pressures of the components, which increases their equilibrium ratios (K-values), favouring the vapour phase.
 
@@ -147,7 +144,7 @@ Therefore, according to the ideal Raoult's Law model, the flash drum must operat
 
 At a constant temperature of 350 K and feed benzene mole fraction of 0.4, the mixture remains entirely in the vapour state below **0.4625 bar**, which is its dew-point pressure. Above **0.5745 bar**, the mixture becomes entirely liquid, reaching its bubble-point pressure.
 
-Between these two pressure limits, liquid and vapour phases coexist. The vapour fraction β decreases as pressure increases. This occurs because, at constant temperature, the saturation pressures of the components remain constant, while increasing system pressure decreases their equilibrium ratios (K-values), according to \(K_i=P_i^{sat}/P\). This favours the liquid phase and promotes condensation.
+Between these two pressure limits, liquid and vapour phases coexist. The vapour fraction β decreases as pressure increases. This occurs because, at constant temperature, the saturation pressures of the components remain constant, while increasing system pressure decreases their equilibrium ratios (K-values), according to $K_i = P_i^{sat}/P$. This favours the liquid phase and promotes condensation.
 
 Therefore, according to the ideal Raoult's Law model, the flash drum must operate between approximately **0.4625 bar and 0.5745 bar** to maintain two-phase equilibrium under these specified feed and temperature conditions.
 
@@ -174,6 +171,7 @@ At constant temperature (350 K) and pressure (0.5 bar), the equilibrium K-values
 As the benzene feed mole fraction ($z_B$) increases, the equilibrium liquid and vapour compositions remain unchanged at $x_B \approx 0.268$ and $y_B \approx 0.491$. The vapour is therefore richer in benzene, the more volatile component, than the liquid.
 
 Outside the two-phase region, only one phase exists, so its composition equals the feed composition and follows the diagonal line.
+
 ## Validation Against DWSIM
 
 To check whether my Python flash calculator was giving reliable results, I compared it with DWSIM using the **Ideal (Raoult's Law)** property package.
@@ -194,11 +192,11 @@ The results obtained from both simulations are shown below:
 
 | Parameter | Python Model | DWSIM |
 |---|---:|---:|
-| Vapour fraction (\(\beta\)) | 0.590931 | 0.548320 |
-| Liquid benzene fraction (\(x_B\)) | 0.268461 | 0.275179 |
-| Liquid toluene fraction (\(x_T\)) | 0.731539 | 0.724821 |
-| Vapour benzene fraction (\(y_B\)) | 0.491057 | 0.502822 |
-| Vapour toluene fraction (\(y_T\)) | 0.508943 | 0.497178 |
+| Vapour fraction ($\beta$) | 0.590931 | 0.548320 |
+| Liquid benzene fraction ($x_B$) | 0.268461 | 0.275179 |
+| Liquid toluene fraction ($x_T$) | 0.731539 | 0.724821 |
+| Vapour benzene fraction ($y_B$) | 0.491057 | 0.502822 |
+| Vapour toluene fraction ($y_T$) | 0.508943 | 0.497178 |
 
 There was a noticeable difference in the calculated vapour fractions. Instead of assuming that something was wrong with the Python calculation, I looked into how both programs calculate the saturation pressure of each component.
 
@@ -223,7 +221,7 @@ I checked the coefficients listed in DWSIM's pure compound properties and calcul
 | Benzene | 0.914579 | 0.913629 |
 | Toluene | 0.347857 | 0.342958 |
 
-The difference is relatively small for benzene but more noticeable for toluene. Since saturation pressure is used to calculate the K-values, even this difference affects the final flash calculation.
+The difference is relatively small for benzene but more noticeable for toluene. Since saturation pressure is used to calculate the K-values, even this difference affects the final flash calculation. Toluene's saturation pressure differs by only about 1.4%, yet the vapour fraction moves from 0.591 to 0.548, so the result is quite sensitive to vapour-pressure data in this narrow two-phase region.
 
 ### Checking the Flash Calculation Again
 
