@@ -98,3 +98,36 @@ Analytical solution for a binary mixture, useful as a check:
 $$
 \beta = -\frac{z_1 (K_1 - 1) + z_2 (K_2 - 1)}{(K_1 - 1)(K_2 - 1)}
 $$
+
+## Model Assumptions
+
+1. The feed is a binary mixture of benzene and toluene.
+2. The liquid and vapour phases are ideal, so Raoult's law applies.
+3. The outlet liquid and vapour are in equilibrium.
+4. Temperature and pressure are uniform throughout the flash vessel.
+5. No chemical reaction occurs.
+6. The Antoine constants are used only within their common valid range, 333.4–373.5 K.
+
+## Installation## Installation and Usage
+
+Requires Python <version> or newer.
+
+```bash
+git clone https://github.com/brocode02/benzene-toluene-flash
+cd benzene-toluene-flash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Run the calculator:
+
+```bash
+python flash.py
+```
+
+Run the tests:
+
+```bash
+pytest
+```
