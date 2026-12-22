@@ -154,22 +154,23 @@ Therefore, according to the ideal Raoult's Law model, the flash drum must operat
 ### Vapour Fraction vs Feed Composition
 ![Vapour fraction vs feed composition](results/beta_vs_feed.png)
 
-At a constant temperature of **350 K** and pressure of **0.5 bar**, the mixture remains entirely liquid below a benzene feed mole fraction (\(z_B\)) of **0.26846**. Above **0.49106**, the mixture becomes entirely vapour.
+At a constant temperature of **350 K** and pressure of **0.5 bar**, the mixture remains entirely liquid below a benzene feed mole fraction ($z_B$) of **0.268**. Above **0.491**, the mixture becomes entirely vapour.
 
-Between these two feed compositions, liquid and vapour phases coexist, and the vapour fraction (\(\beta\)) increases with the benzene content of the feed. Since temperature and pressure remain constant, the K-values and equilibrium liquid and vapour compositions remain constant. Therefore, increasing the benzene feed fraction changes the relative amounts of the two phases rather than their individual compositions. This relationship is described by the lever rule.
+Between these two feed compositions, liquid and vapour phases coexist, and the vapour fraction ($\beta$) increases with the benzene content of the feed. Since temperature and pressure remain constant, the K-values and equilibrium liquid and vapour compositions remain constant. Therefore, increasing the benzene feed fraction changes the relative amounts of the two phases rather than their individual compositions. This relationship is described by the lever rule:
 
-Therefore, according to the ideal Raoult's Law model, the feed benzene mole fraction must remain between approximately **0.26846 and 0.49106** to maintain two-phase equilibrium under these specified operating conditions.
+$$
+\beta = \frac{z_B - x_B}{y_B - x_B}
+$$
+
+At the lower boundary ($z_B = x_B$), the feed is a saturated liquid and $\beta = 0$. At the upper boundary ($z_B = y_B$), it is a saturated vapour and $\beta = 1$.
+
+Therefore, according to the ideal Raoult's Law model, the feed benzene mole fraction must lie between approximately **0.268 and 0.491** to maintain two-phase equilibrium under these specified operating conditions.
+
 ### Phase Compositions vs Feed Composition
 ![Phase compositions vs feed composition](results/compositions_vs_feed.png)
 
 At constant temperature (350 K) and pressure (0.5 bar), the equilibrium K-values of benzene and toluene remain constant. For this ideal binary mixture, these fixed K-values determine constant liquid and vapour equilibrium compositions within the two-phase region.
 
-As the benzene feed mole fraction (\(z_B\)) increases, the equilibrium liquid and vapour compositions remain unchanged, while the vapour fraction (\(\beta\)) increases. This behaviour can be explained using the lever rule:
+As the benzene feed mole fraction ($z_B$) increases, the equilibrium liquid and vapour compositions remain unchanged at $x_B \approx 0.268$ and $y_B \approx 0.491$. The vapour is therefore richer in benzene, the more volatile component, than the liquid.
 
-\[
-\beta=\frac{z_B-x_B}{y_B-x_B}
-\]
-
-Since the equilibrium phase compositions remain constant, the vapour fraction varies with the feed benzene mole fraction. At the lower boundary, the mixture reaches its bubble point and \(\beta=0\). At the upper boundary, it reaches its dew point and \(\beta=1\).
-
-Therefore, increasing the benzene content of the feed increases the proportion of the mixture present in the vapour phase under the specified operating conditions.
+Outside the two-phase region, only one phase exists, so its composition equals the feed composition and follows the diagonal line.
