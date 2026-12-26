@@ -1,7 +1,8 @@
 from pathlib import Path
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
+
 from flash import flash_calculation
 
 RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
